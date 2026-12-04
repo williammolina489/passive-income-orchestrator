@@ -1,15 +1,15 @@
 # Portfolio Status
 
-Generated: 2026-12-03T18:08:37.929611+00:00
+Generated: 2026-12-04T10:15:30.574027+00:00
 
-Projects: **6** · Enabled: **3** · Dispatch-eligible now: **0** · Needs human: **2**
+Projects: **6** · Enabled: **2** · Dispatch-eligible now: **0** · Needs human: **3**
 
 | Project | Lifecycle | Experiment | Worker | Monitor | Human |
 | --- | --- | --- | --- | --- | --- |
 | crypto_funding_basis | CLOSED | E002 / Finite feasibility sequence ended without valid checkpoint evidence / STOPPED | disabled | — | no |
-| kalshi_market_maker | NEEDS_HUMAN | E001 / V2 one-time read-only 24h infrastructure verification ARMED; scheduled Oct 14 17:37 EDT but NOT YET RUNNING / PREREGISTERED | not configured | — | YES |
-| crypto_trading_bot | ACTIVE | EXP-010 / Independent 25% mean-reversion prospective paper study / RUNNING | not configured | WARNING | no |
-| alpaca_paper_trading_bot | BLOCKED | E001 / Paper execution validation and historical-fidelity audit / RUNNING | not configured | ERROR | YES |
+| kalshi_market_maker | NEEDS_HUMAN | E001 / V2 one-time verification skipped outside approved launch window; E001 not started / PREREGISTERED | not configured | — | YES |
+| crypto_trading_bot | STOPPED | EXP-010 / EXP-010 terminal observation-gap stop; independent paper study incomplete / STOPPED | disabled | WARNING | YES |
+| alpaca_paper_trading_bot | BLOCKED | E001 / Paper execution validation and historical-fidelity audit / BLOCKED | not configured | ERROR | YES |
 | systematic_futures | CLOSED | E003 / TRAIN / STOPPED | disabled | — | no |
 | prediction_market_arbitrage | CLOSED | E003 / Payoff-invariant proof gate / STOPPED | disabled | — | no |
 
@@ -35,27 +35,30 @@ Projects: **6** · Enabled: **3** · Dispatch-eligible now: **0** · Needs human
 - Decision hint: NEEDS_HUMAN
 - Dispatch eligible: false
 - Last result: kalshi-e001-24h-integrity-smoke
-- Human action required: **YES** — One new public GET-only 24-hour Kalshi V2 verification was owner-approved on 2026-10-13 and armed on 2026-10-14 for a prospective 17:25–18:25 EDT launch gate (cron 17:37). GitHub Release assets replace all Actions artifacts, so no 1.5 GiB account artifact-storage check is required. Initial marker-push run 38598167462 correctly skipped collection before the authorized start; main CI passed. No further launch approval is pending. A later human decision remains mandatory for any official 30-day E001 evidence start.
+- Human action required: **YES** — The one-time October 14 V2 launch authorization expired unused. No retry or official E001 launch is currently authorized.
 - Current blockers:
   - Original 24h infrastructure smoke retained 10,698 genuine cadence-gap records and is REVIEW_REQUIRED; do not change original evidence or infer 99.5% coverage.
-  - New 24h infrastructure verification is authorized and ARMED but not yet started: one dated GitHub schedule on 2026-10-14 at 21:37 UTC must pass 21:25–22:25 UTC fail-closed gate. If the scheduled runner is too late, no data are collected; check the actual future run before claiming start.
+  - Scheduled run 38657771435 began at 2026-10-15 00:03 UTC outside the 2026-10-14 21:25–22:25 UTC gate; launch job safely skipped and all five collection jobs and integrity review were skipped.
   - Any official E001 30-day economic evidence, promotion decision or live trading still needs separate explicit authorization. V2 integrity review must inspect real raw slots, complete replay, not economics.
 - Next permitted actions:
-  - At/after the scheduled October 14 21:37 UTC run, inspect GitHub Actions for a new SCHEDULE event, successful V2 gate and a draft evidence Release; do not mistake the earlier successful push/skip as active sampling.
-  - Allow the single read-only V2 observer to finish its fixed 24h window, preserving Release-backed raw parts, SHA-256 manifests, checkpoint replay and genuine failures; do not reset or rewrite missing samples.
-  - After the complete V2 run, evaluate frozen 99.5% orderbook coverage and all immutable integrity checks; keep E001 30-day official period and any trading stopped without further human approval.
+  - Preserve original and V2 skip evidence; review infrastructure scheduling reliability without opening economic data.
+  - Any new read-only verification requires a new explicit owner authorization and verified no-cost capacity; official E001 remains stopped pending separate approval.
 
 ## crypto_trading_bot
 
 - Repository: williammolina489/crypto-trading-bot
-- Enabled: true
-- Lifecycle: ACTIVE
-- Decision hint: WAIT
+- Enabled: false
+- Lifecycle: STOPPED
+- Decision hint: STOP
 - Dispatch eligible: false
 - Operational monitor: WARNING (checked 2026-12-03T18:08:34.336165+00:00)
+- Human action required: **YES** — EXP-010 is terminal under its frozen protocol. Any new study requires separate explicit authorization after scheduler reliability review.
+- Current blockers:
+  - 2026-11-13 run 43498360820 latched OBSERVATION_GAP; durable report records STOPPED, zero completed study cycles and one paper round trip. Scheduled collection was disabled by the terminal workflow step.
+  - Frozen eight-hour observation-gap rule prohibits automatic recovery or continuation of this run.
 - Next permitted actions:
-  - Collect EXP-010 paper evidence using its own frozen protocol, fresh capital, dedicated durable ledger and four-hour cadence.
-  - Observe only EXP-010. Preserve retired incumbent/EXP-009 and all operational incidents; never dispatch old workflows.
+  - Preserve exp010-evidence branch and all original ledger events; diagnose missed scheduler observations without altering the study.
+  - Require a separate explicit owner decision before proposing any new prospective study; do not restart EXP-010 or retired strategies.
 
 ## alpaca_paper_trading_bot
 
@@ -64,14 +67,16 @@ Projects: **6** · Enabled: **3** · Dispatch-eligible now: **0** · Needs human
 - Lifecycle: BLOCKED
 - Decision hint: NEEDS_HUMAN
 - Dispatch eligible: false
-- Operational monitor: ERROR (checked 2026-12-03T18:08:34.336165+00:00)
+- Operational monitor: ERROR (checked 2026-12-04T10:15:29.106551+00:00)
 - Human action required: **YES** — Existing Alpaca paper bot reports reconciliation halted with entries disabled and not-flat status. Separate review is required before resuming entries; consolidation did not modify or clear the halt.
 - Current blockers:
   - Historical validation remains incomplete for scan opportunity sampling, point-in-time screener seeds, partial-fill realism, and protective-order/fill fidelity.
   - 2026-11-13 read-only /health: paper=true, process/database OK, entries_disabled=true, reconciliation_status=halted, flatten_status=not_flat. Preserve this existing halt; do not force resume or flatten.
+  - 2026-12-03 orchestrator monitor confirmed fresh heartbeat, process/database OK, paper=true, entries_disabled=true, reconciliation halted and not_flat. Exact broker/local mismatch and current equity are not available from sanitized health.
 - Next permitted actions:
   - Continue read-only health monitoring and preserve paper broker/database state.
   - Diagnose the existing reconciliation halt before any separate decision to resume paper entries; keep strategy/risk configuration frozen.
+  - Obtain authenticated read-only status, positions, orders, trades and exact halt reason; compare broker and local state before proposing a repair. Do not resume or flatten on health status alone.
 
 ## systematic_futures
 
