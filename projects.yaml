@@ -54,23 +54,23 @@ projects:
         - .env
         - .env.example
     notes: >
-      Exact recovery was exhausted and the clean E001 collector rebuild was
-      explicitly approved and merged. The separately authorized non-performance
-      24-hour smoke is now running as GitHub Actions run 36944108882. Preserve
-      all recovery history and the frozen canonical E001 specification. E001
-      remains preregistered, performance unviewed, and the official 30-day
-      evidence window remains stopped pending later explicit authorization.
+      The original smoke completed with unresolved cadence gaps. V2 scheduled run
+      38657771435 skipped outside the approved launch interval; no V2 data were
+      collected. Preserve all recovery history and frozen methodology. E001 remains
+      preregistered, performance unviewed; no new verification or official evidence
+      window is authorized.
 
   crypto_trading_bot:
     repo: williammolina489/crypto-trading-bot
-    enabled: true
+    enabled: false
+    reason: EXP010_TERMINAL_OBSERVATION_GAP
     role: paper_research
     state_file: state/crypto_trading_bot.json
     worker:
       enabled: false
       reason: EXISTING_REPO_SCHEDULERS_ALREADY_OWN_PAPER_EXECUTION
     monitor:
-      enabled: true
+      enabled: false
       kind: github_actions_workflows
       max_age_minutes: 480
       workflows:
@@ -79,9 +79,9 @@ projects:
         enabled: false
         reason: EXP010_FAIL_CLOSED_NO_AUTOMATIC_RECOVERY
     notes: >
-      Original BTC incumbent and EXP-009 ended after permanent evidence preservation.
-      Only the separately preregistered EXP-010 paper study may collect new evidence.
-      Never dispatch old cycle, bootstrap, recovery or smoke workflows.
+      Original BTC incumbent and EXP-009 are retired. EXP-010 stopped on November 13
+      after an observation gap; its durable evidence is preserved. Do not dispatch,
+      bootstrap, recover or resume any of these studies.
 
   alpaca_paper_trading_bot:
     repo: williammolina489/alpaca-paper-trading-bot
