@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "generated_at": "2026-12-22T02:07:37.625484+00:00",
+  "generated_at": "2026-12-22T11:30:25.704400+00:00",
   "project_count": 6,
   "enabled_count": 2,
   "dispatch_eligible_count": 0,
@@ -127,7 +127,7 @@
       "state_updated_at": "2026-12-04T00:31:00Z",
       "operational_monitor_status": "ERROR",
       "operational_monitor_reason_code": null,
-      "operational_checked_at": "2026-12-22T02:07:36.221777+00:00"
+      "operational_checked_at": "2026-12-22T11:30:24.413097+00:00"
     },
     {
       "project_id": "systematic_futures",
