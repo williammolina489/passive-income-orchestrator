@@ -2,7 +2,7 @@
   "schema_version": "1.0",
   "project_id": "alpaca_paper_trading_bot",
   "repository": "williammolina489/alpaca-paper-trading-bot",
-  "checked_at": "2026-12-24T11:26:41.102478+00:00",
+  "checked_at": "2026-12-24T18:42:18.340890+00:00",
   "monitor_kind": "http_json",
   "url": "https://alpaca-paper-trading-bot-production.up.railway.app/health",
   "overall_status": "ERROR",
@@ -15,10 +15,10 @@
     "process": "ok",
     "database": "ok",
     "paper": true,
-    "service_status": "idle_market_closed",
+    "service_status": "critical_eod_flatten_failed",
     "entries_disabled": true,
-    "last_cycle_at": "2026-12-24T11:26:03.913747+00:00",
-    "heartbeat_age_seconds": 37.34668,
+    "last_cycle_at": "2026-12-24T18:41:43.440437+00:00",
+    "heartbeat_age_seconds": 35.08195,
     "reconciliation_status": "halted",
     "flatten_status": "not_flat"
   }
