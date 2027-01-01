@@ -1,6 +1,6 @@
 # Portfolio Status
 
-Generated: 2027-01-01T01:23:03.444940+00:00
+Generated: 2027-01-01T12:44:59.414640+00:00
 
 Projects: **6** · Enabled: **2** · Dispatch-eligible now: **0** · Needs human: **3**
 
@@ -67,7 +67,7 @@ Projects: **6** · Enabled: **2** · Dispatch-eligible now: **0** · Needs human
 - Lifecycle: BLOCKED
 - Decision hint: NEEDS_HUMAN
 - Dispatch eligible: false
-- Operational monitor: ERROR (checked 2027-01-01T01:23:01.833640+00:00)
+- Operational monitor: ERROR (checked 2027-01-01T12:44:58.103834+00:00)
 - Human action required: **YES** — Existing Alpaca paper bot reports reconciliation halted with entries disabled and not-flat status. Separate review is required before resuming entries; consolidation did not modify or clear the halt.
 - Current blockers:
   - Historical validation remains incomplete for scan opportunity sampling, point-in-time screener seeds, partial-fill realism, and protective-order/fill fidelity.
